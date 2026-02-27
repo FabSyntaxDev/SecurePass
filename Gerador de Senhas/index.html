@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecurePass • Gerador de Senhas Moderno e Memorável</title>
+    <meta name="description"
+        content="Gere senhas ultra-seguras com indicador de força real, modo memorável em português e design clean. Projeto destaque para portfólio." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header class="fade-in">
+            <h1>SecurePass</h1>
+            <p>Gere senhas fortes, seguras e fáceis de lembrar — com modo em português</p>
+        </header>
+
+        <main class="card glass">
+            <div class="password-box">
+                <input type="text" id="password" readonly placeholder="Clique em Gerar Senha" />
+                <button id="copyBtn" class="btn-copy" title="Copiar para área de transferência">
+                    <span class="icon">📋</span>
+                    <span class="text">Copiar</span>
+                </button>
+            </div>
+
+            <div class="strength-meter">
+                <div class="bar" id="strengthBar"></div>
+                <span id="strengthText" class="strength-label">Força da senha: —</span>
+            </div>
+
+            <form id="options" class="options-grid">
+                <div class="control-group">
+                    <label>Comprimento: <output id="lengthValue">16</output></label>
+                    <input type="range" id="length" min="8" max="40" value="16" step="1" />
+                </div>
+
+                <label class="toggle">
+                    <input type="checkbox" id="uppercase" checked />
+                    <span>Maiúsculas (A-Z)</span>
+                </label>
+
+                <label class="toggle">
+                    <input type="checkbox" id="lowercase" checked />
+                    <span>Minúsculas (a-z)</span>
+                </label>
+
+                <label class="toggle">
+                    <input type="checkbox" id="numbers" checked />
+                    <span>Números (0-9)</span>
+                </label>
+
+                <label class="toggle">
+                    <input type="checkbox" id="symbols" checked />
+                    <span>Símbolos (!@#$%)</span>
+                </label>
+
+                <label class="toggle">
+                    <input type="checkbox" id="ambiguous" checked />
+                    <span>Evitar ambíguos (0O 1Il)</span>
+                </label>
+
+                <label class="toggle memorable">
+                    <input type="checkbox" id="memorable" />
+                    <span>Modo Memorável (palavras em PT-BR)</span>
+                </label>
+
+                <button type="button" id="generate" class="btn-generate">Gerar Senha Segura</button>
+            </form>
+        </main>
+
+        <footer>
+            <p>Projeto criado por <a href="https://github.com/FabSyntaxDev" target="_blank">@FabSyntaxDev</a> • 2026</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
